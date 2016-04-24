@@ -101,7 +101,7 @@ Example for creating Ambient Humidity Sensor
     }
     }
 
-Creating a CustomDevice
+b. Creating a CustomDevice
 
 Example for creating Accelerometer
 
@@ -169,9 +169,9 @@ Example: Creating Simulated SmartPhone with Accelerometer,Humidity and Ambient T
     }
     }
 
-Analysing Output of Sensor and Device
+3. Analysing Output of Sensor and Device
 
-Output of one sensor
+a. Output of one sensor
 
     {
 	//Defining type of Sensor
@@ -193,7 +193,7 @@ Output of one sensor
 	"unitOfMeasurement": "albatross.virtualunits"
     }
 
-Output of SmartPhoneDevice
+b. Output of SmartPhoneDevice
 
     {
 	//Defining type of Device
@@ -294,22 +294,22 @@ Output of SmartPhoneDevice
     }
 
 	
-Sampling Data using Statistical Distributions and its usage
+4. Sampling Data using Statistical Distributions and its usage
 
-IntegerDistribution : The statistical distribution which generates values as Integer. 
+a. IntegerDistribution : The statistical distribution which generates values as Integer. 
 
 Example: BinomialDistribution,GeometricDistribution.PoissonDistribution
 	BinomialDistribution:
       
     GenericSensor sensor = new GenericSensor(1000, “GEN_SENSOR",new SimulationDataDistribution(new BinomialDistribution(1000, .70)));
 	
-RealDistribution: The statistical distribution which generates values as RealNumbers. 
+b. RealDistribution: The statistical distribution which generates values as RealNumbers. 
 Example: NormalDistribution, Laplace Distribution. Cauchy Distribution
 	NormalDistribution:
     
     GenericSensor sensor = new GenericSensor(1000, “GEN_SENSOR",new SimulationDataDistribution(new NormalDistribution(50, 20)));
 
-GenericObjectDistribution : The custom distribution can generate any objects (Character,String,Audio,Video,Files) provided in the dictionary based on the results of IntegerDistribution provided. Result of IntegerDistribution should always be less than equal to Dictionary size.
+c. GenericObjectDistribution : The custom distribution can generate any objects (Character,String,Audio,Video,Files) provided in the dictionary based on the results of IntegerDistribution provided. Result of IntegerDistribution should always be less than equal to Dictionary size.
 
 
     Vector dictionary= new Vector();
@@ -320,7 +320,7 @@ GenericObjectDistribution : The custom distribution can generate any objects (Ch
                 new SimulationDataDistribution(new GenericObjectDistribution(new BinomialDistribution(3, .40),dictionary)));
 
 
-RecordedSequenceDistribution : Sometime we need to repeat same values again and again. Example simulating a condition when temperature increases every 5 min 1 degree. Insert all the data in dictionary with increment of 1 in sequence, set sampling to be 60000(1min). This custom distribution generates dictionary values in sequence. After completion of the dictionary it replay from first like a record plays again.
+d. RecordedSequenceDistribution : Sometime we need to repeat same values again and again. Example simulating a condition when temperature increases every 5 min 1 degree. Insert all the data in dictionary with increment of 1 in sequence, set sampling to be 60000(1min). This custom distribution generates dictionary values in sequence. After completion of the dictionary it replay from first like a record plays again.
 
     Vector dictionary= new Vector();
         dictionary.add("Ravi");
