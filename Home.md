@@ -329,7 +329,7 @@ d. RecordedSequenceDistribution : Sometime we need to repeat same values again a
 		GenericSensor sensor = new GenericSensor(2000, "GENERICSENSORTEST",
 				new SimulationDataDistribution(new RecordedSequenceDistribution(dictionary)));
 
-_* Installation *_
+_**Installation**_
 
 The project is a maven project. 
 
